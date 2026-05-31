@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus BioCycle — Food Waste to Biofuel & Compost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo">
+        <span class="nav__logo-icon">🌿</span>
+        Bio<span>Cycle</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#preview">App Preview</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="theme-toggle__icon">🌙</span>
+        </button>
+        <a href="#contact" class="btn btn--sm btn--primary">Get Started</a>
+      </div>
+      <button class="nav__burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="#home" class="nav__mobile-link">Home</a>
+      <a href="#about" class="nav__mobile-link">About</a>
+      <a href="#features" class="nav__mobile-link">Features</a>
+      <a href="#dashboard" class="nav__mobile-link">Dashboard</a>
+      <a href="#preview" class="nav__mobile-link">App Preview</a>
+      <a href="#contact" class="nav__mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero__bg-orbs">
+      <div class="orb orb--1"></div>
+      <div class="orb orb--2"></div>
+      <div class="orb orb--3"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__badge fade-up">🌱 Campus Sustainability Initiative</div>
+      <h1 class="hero__title fade-up">
+        Turning <span class="gradient-text">Food Waste</span><br/>
+        into Clean Energy
+      </h1>
+      <p class="hero__sub fade-up">
+        BioCycle transforms campus food waste into biogas and compost — reducing emissions, cutting costs, and building a greener tomorrow.
+      </p>
+      <div class="hero__cta fade-up">
+        <a href="#dashboard" class="btn btn--primary btn--lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          View Dashboard
+        </a>
+        <a href="#about" class="btn btn--ghost btn--lg">How It Works</a>
+      </div>
+      <!-- Floating stat pills -->
+      <div class="hero__pills fade-up">
+        <div class="pill"><span class="pill__num" data-target="820">0</span><span>kg Waste Collected</span></div>
+        <div class="pill"><span class="pill__num" data-target="310">0</span><span>m³ Biogas</span></div>
+        <div class="pill"><span class="pill__num" data-target="580">0</span><span>kg CO₂ Reduced</span></div>
+      </div>
+    </div>
+    <div class="hero__visual fade-up">
+      <div class="hero__scene">
+        <div class="biogas-dome">
+          <div class="biogas-dome__body"></div>
+          <div class="biogas-dome__glow"></div>
+          <div class="biogas-dome__flame">🔥</div>
+        </div>
+        <div class="floating-leaf leaf-1">🍃</div>
+        <div class="floating-leaf leaf-2">🌿</div>
+        <div class="floating-leaf leaf-3">🍃</div>
+        <div class="flow-arrow">
+          <div class="flow-node flow-node--food">🥗<span>Food Waste</span></div>
+          <div class="flow-connector">→</div>
+          <div class="flow-node flow-node--bio">⚡<span>Biogas</span></div>
+          <div class="flow-connector">+</div>
+          <div class="flow-node flow-node--compost">🌱<span>Compost</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ STATS BAR ═══════════════════════════════ -->
+  <section class="statsbar">
+    <div class="container">
+      <div class="statsbar__grid">
+        <div class="stat-card reveal">
+          <div class="stat-card__icon">🗑️</div>
+          <div class="stat-card__body">
+            <div class="stat-card__num"><span class="counter" data-target="820">0</span> kg</div>
+            <div class="stat-card__label">Total Waste Collected</div>
+          </div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-card__icon">🔥</div>
+          <div class="stat-card__body">
+            <div class="stat-card__num"><span class="counter" data-target="310">0</span> m³</div>
+            <div class="stat-card__label">Biogas Generated</div>
+          </div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-card__icon">🌿</div>
+          <div class="stat-card__body">
+            <div class="stat-card__num"><span class="counter" data-target="210">0</span> kg</div>
+            <div class="stat-card__label">Compost Produced</div>
+          </div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-card__icon">☁️</div>
+          <div class="stat-card__body">
+            <div class="stat-card__num"><span class="counter" data-target="580">0</span> kg</div>
+            <div class="stat-card__label">CO₂ Emissions Reduced</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">The Problem & Solution</div>
+        <h2 class="section-title">Why <span class="gradient-text">BioCycle</span>?</h2>
+        <p class="section-sub">Campus dining halls generate tonnes of food waste every year. BioCycle closes the loop.</p>
+      </div>
+
+      <div class="about__two-col">
+        <div class="about__card about__card--problem reveal">
+          <div class="about__card-icon">⚠️</div>
+          <h3>The Problem</h3>
+          <ul>
+            <li>🔴 Campus cafeterias waste <strong>500+ kg</strong> of food every week</li>
+            <li>🔴 Organic waste sent to landfills releases harmful methane</li>
+            <li>🔴 Fossil fuel dependency raises campus energy costs</li>
+            <li>🔴 No real-time tracking of waste generation patterns</li>
+            <li>🔴 Compostable material is wasted instead of reclaimed</li>
+          </ul>
+        </div>
+        <div class="about__card about__card--solution reveal">
+          <div class="about__card-icon">✅</div>
+          <h3>Our Solution</h3>
+          <ul>
+            <li>🟢 Anaerobic digestion converts waste into <strong>clean biogas</strong></li>
+            <li>🟢 Biogas powers campus kitchens and reduces fuel bills</li>
+            <li>🟢 Digestate becomes <strong>rich compost</strong> for campus gardens</li>
+            <li>🟢 Real-time app dashboard tracks every kg of waste</li>
+            <li>🟢 Alerts & reports keep the team informed & accountable</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="section-header reveal" style="margin-top:5rem">
+        <div class="section-tag">Process</div>
+        <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step reveal">
+          <div class="flow-step__num">01</div>
+          <div class="flow-step__icon">🥗</div>
+          <h4>Waste Collection</h4>
+          <p>Food scraps from dining halls, hostels, and canteens are collected and logged via the BioCycle app.</p>
+        </div>
+        <div class="flow-step__connector reveal">⟶</div>
+        <div class="flow-step reveal">
+          <div class="flow-step__num">02</div>
+          <div class="flow-step__icon">🏗️</div>
+          <h4>Biogas Plant Input</h4>
+          <p>Collected waste is fed into the anaerobic digester where microbes break down organic matter.</p>
+        </div>
+        <div class="flow-step__connector reveal">⟶</div>
+        <div class="flow-step reveal">
+          <div class="flow-step__num">03</div>
+          <div class="flow-step__icon">⚡</div>
+          <h4>Biogas Generated</h4>
+          <p>Methane-rich biogas is captured, purified, and piped to campus kitchens replacing LPG cylinders.</p>
+        </div>
+        <div class="flow-step__connector reveal">⟶</div>
+        <div class="flow-step reveal">
+          <div class="flow-step__num">04</div>
+          <div class="flow-step__icon">🌱</div>
+          <h4>Compost Output</h4>
+          <p>Remaining digestate is converted to premium compost distributed to campus gardens and local farmers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FEATURES ═══════════════════════════════ -->
+  <section class="section features" id="features">
+    <div class="features__bg"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Core Features</div>
+        <h2 class="section-title">Everything You Need to <span class="gradient-text">Track & Manage</span></h2>
+        <p class="section-sub">A full-stack sustainability toolkit for campus waste management.</p>
+      </div>
+      <div class="features__grid">
+        <div class="feat-card reveal">
+          <div class="feat-card__top">
+            <div class="feat-card__icon" style="background:var(--green-light)">🗑️</div>
+            <span class="feat-card__badge">Core</span>
+          </div>
+          <h3>Waste Tracking</h3>
+          <p>Log waste entries by source, type, and quantity. Attach photos, timestamps, and location data effortlessly.</p>
+          <ul class="feat-list">
+            <li>Multi-source input (hostel, cafeteria, garden)</li>
+            <li>Food type categorization</li>
+            <li>Image uploads for verification</li>
+          </ul>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__top">
+            <div class="feat-card__icon" style="background:#fff3e0">🔥</div>
+            <span class="feat-card__badge feat-card__badge--orange">Energy</span>
+          </div>
+          <h3>Biogas Monitoring</h3>
+          <p>Real-time tracking of gas generation, storage levels, and kitchen usage with trend charts.</p>
+          <ul class="feat-list">
+            <li>Daily & weekly generation graphs</li>
+            <li>Storage level indicators</li>
+            <li>Kitchen usage vs. stored split</li>
+          </ul>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__top">
+            <div class="feat-card__icon" style="background:#e8f5e9">🌱</div>
+            <span class="feat-card__badge feat-card__badge--green">Compost</span>
+          </div>
+          <h3>Compost Management</h3>
+          <p>Track compost readiness, manage distribution to gardens and farmers, and view inventory in real time.</p>
+          <ul class="feat-list">
+            <li>Compost-ready & in-use inventory</li>
+            <li>Distribution history logging</li>
+            <li>Recipient tracking</li>
+          </ul>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__top">
+            <div class="feat-card__icon" style="background:#e3f2fd">📊</div>
+            <span class="feat-card__badge feat-card__badge--blue">Analytics</span>
+          </div>
+          <h3>Real-time Dashboard</h3>
+          <p>Live KPI cards, weekly analytics, exportable reports, and role-based admin panel — all in one place.</p>
+          <ul class="feat-list">
+            <li>CO₂ reduction tracking</li>
+            <li>Exportable PDF/CSV reports</li>
+            <li>Multi-user admin panel</li>
+          </ul>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__top">
+            <div class="feat-card__icon" style="background:#fce4ec">🔔</div>
+            <span class="feat-card__badge feat-card__badge--red">Alerts</span>
+          </div>
+          <h3>Smart Alerts</h3>
+          <p>Get notified when bins are full, maintenance is due, or biogas storage reaches critical levels.</p>
+          <ul class="feat-list">
+            <li>Bin full notifications</li>
+            <li>Maintenance due reminders</li>
+            <li>Daily summary digests</li>
+          </ul>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__top">
+            <div class="feat-card__icon" style="background:#f3e5f5">👤</div>
+            <span class="feat-card__badge feat-card__badge--purple">Admin</span>
+          </div>
+          <h3>Admin Control Panel</h3>
+          <p>Manage users, bins, devices, and data sources from a single admin view with system health monitoring.</p>
+          <ul class="feat-list">
+            <li>User & role management</li>
+            <li>Device & bin registry</li>
+            <li>System operational status</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ DASHBOARD ═══════════════════════════════ -->
+  <section class="section dashboard-section" id="dashboard">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Live Overview</div>
+        <h2 class="section-title">Campus <span class="gradient-text">Dashboard</span></h2>
+        <p class="section-sub">A snapshot of this week's sustainability metrics.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card reveal" style="--accent:#2e7d32">
+          <div class="kpi-card__icon">🗑️</div>
+          <div class="kpi-card__body">
+            <div class="kpi-card__val"><span class="counter" data-target="120">0</span> kg</div>
+            <div class="kpi-card__label">Waste Collected Today</div>
+            <div class="kpi-card__trend kpi-card__trend--up">↑ 12% vs yesterday</div>
+          </div>
+        </div>
+        <div class="kpi-card reveal" style="--accent:#e65100">
+          <div class="kpi-card__icon">🔥</div>
+          <div class="kpi-card__body">
+            <div class="kpi-card__val"><span class="counter" data-target="45">0</span> m³</div>
+            <div class="kpi-card__label">Biogas Generated</div>
+            <div class="kpi-card__trend kpi-card__trend--up">↑ 8% vs yesterday</div>
+          </div>
+        </div>
+        <div class="kpi-card reveal" style="--accent:#558b2f">
+          <div class="kpi-card__icon">🌱</div>
+          <div class="kpi-card__body">
+            <div class="kpi-card__val"><span class="counter" data-target="30">0</span> kg</div>
+            <div class="kpi-card__label">Compost Produced</div>
+            <div class="kpi-card__trend kpi-card__trend--down">↓ 3% vs yesterday</div>
+          </div>
+        </div>
+        <div class="kpi-card reveal" style="--accent:#0277bd">
+          <div class="kpi-card__icon">☁️</div>
+          <div class="kpi-card__body">
+            <div class="kpi-card__val"><span class="counter" data-target="85">0</span> kg</div>
+            <div class="kpi-card__label">CO₂ Reduced</div>
+            <div class="kpi-card__trend kpi-card__trend--up">↑ 5% vs yesterday</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card reveal">
+          <div class="chart-card__header">
+            <h3>Weekly Waste & Biogas</h3>
+            <span class="chart-pill">This Week</span>
+          </div>
+          <canvas id="weeklyChart" height="200"></canvas>
+          <div class="chart-legend">
+            <span class="legend-dot" style="background:#2e7d32"></span> Waste (kg)
+            <span class="legend-dot" style="background:#1976d2;margin-left:1.2rem"></span> Biogas (m³)
+          </div>
+        </div>
+        <div class="chart-card reveal">
+          <div class="chart-card__header">
+            <h3>Compost Distribution</h3>
+            <span class="chart-pill">All Time</span>
+          </div>
+          <canvas id="compostChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Biogas Storage -->
+      <div class="biogas-storage reveal">
+        <div class="biogas-storage__header">
+          <h3>🔥 Biogas Storage Level</h3>
+          <span class="storage-label">63% — Medium</span>
+        </div>
+        <div class="storage-bar">
+          <div class="storage-bar__fill" style="width:63%"></div>
+        </div>
+        <div class="storage-sub-grid">
+          <div class="storage-sub">
+            <span>Used in Kitchen</span>
+            <strong>20 m³</strong>
+          </div>
+          <div class="storage-sub">
+            <span>Stored</span>
+            <strong>25 m³</strong>
+          </div>
+          <div class="storage-sub">
+            <span>Total Generated Today</span>
+            <strong>45 m³</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts strip -->
+      <div class="alerts-strip reveal">
+        <div class="alert-item alert-item--red">
+          <span class="alert-item__icon">🗑️</span>
+          <div>
+            <strong>Bin Full Alert</strong>
+            <p>Hostel Block A — bin is full</p>
+          </div>
+          <span class="alert-item__time">10:20 AM</span>
+        </div>
+        <div class="alert-item alert-item--amber">
+          <span class="alert-item__icon">🔧</span>
+          <div>
+            <strong>Maintenance Due</strong>
+            <p>Biogas plant maintenance is due tomorrow</p>
+          </div>
+          <span class="alert-item__time">09:15 AM</span>
+        </div>
+        <div class="alert-item alert-item--green">
+          <span class="alert-item__icon">📊</span>
+          <div>
+            <strong>Daily Summary</strong>
+            <p>Yesterday: 110 kg waste collected, 42 m³ biogas generated</p>
+          </div>
+          <span class="alert-item__time">08:00 AM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ APP PREVIEW ═══════════════════════════════ -->
+  <section class="section app-preview" id="preview">
+    <div class="app-preview__bg"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Mobile App</div>
+        <h2 class="section-title">Manage On The <span class="gradient-text">Go</span></h2>
+        <p class="section-sub">Available for Android and iOS — log waste, monitor biogas, and get alerts from anywhere.</p>
+      </div>
+      <div class="carousel-wrapper reveal">
+        <button class="carousel-btn carousel-btn--prev" id="prevBtn" aria-label="Previous">‹</button>
+        <div class="carousel" id="carousel">
+          <div class="carousel__track" id="carouselTrack">
+            <div class="carousel__slide">
+              <div class="phone-frame">
+                <div class="phone-screen phone-screen--home">
+                  <div class="ps-header">
+                    <div class="ps-logo">🌿 BioCycle</div>
+                    <small>Campus Sustainability</small>
+                  </div>
+                  <div class="ps-hero-img">🏗️</div>
+                  <p class="ps-tagline">Turning Waste into Clean Energy for a Better Tomorrow</p>
+                  <div class="ps-btn">Get Started</div>
+                  <div class="ps-btn ps-btn--outline">Login</div>
+                </div>
+              </div>
+              <p class="slide-caption">Splash / Welcome</p>
+            </div>
+            <div class="carousel__slide">
+              <div class="phone-frame">
+                <div class="phone-screen phone-screen--dashboard">
+                  <div class="ps-topbar">Dashboard <span>🔔</span></div>
+                  <div class="ps-kpis">
+                    <div class="ps-kpi" style="background:#e8f5e9">🗑️ 120kg<small>Waste</small></div>
+                    <div class="ps-kpi" style="background:#fff3e0">🔥 45m³<small>Biogas</small></div>
+                    <div class="ps-kpi" style="background:#f1f8e9">🌱 30kg<small>Compost</small></div>
+                    <div class="ps-kpi" style="background:#e3f2fd">☁️ 85kg<small>CO₂</small></div>
+                  </div>
+                  <div class="ps-chart-placeholder">📈 Weekly Chart</div>
+                  <div class="ps-nav">🏠 📋 🔥 🌱 👤</div>
+                </div>
+              </div>
+              <p class="slide-caption">Main Dashboard</p>
+            </div>
+            <div class="carousel__slide">
+              <div class="phone-frame">
+                <div class="phone-screen phone-screen--collection">
+                  <div class="ps-topbar">Waste Collection</div>
+                  <div class="ps-tabs">
+                    <span class="ps-tab active">Add Entry</span>
+                    <span class="ps-tab">History</span>
+                  </div>
+                  <div class="ps-form">
+                    <div class="ps-field">Source <span>▾</span></div>
+                    <div class="ps-field">Food Waste <span>▾</span></div>
+                    <div class="ps-field">Quantity (kg)</div>
+                    <div class="ps-field">Date & Time</div>
+                  </div>
+                  <div class="ps-btn">Save Entry</div>
+                  <div class="ps-nav">🏠 📋 🔥 🌱 👤</div>
+                </div>
+              </div>
+              <p class="slide-caption">Waste Entry Form</p>
+            </div>
+            <div class="carousel__slide">
+              <div class="phone-frame">
+                <div class="phone-screen phone-screen--biogas">
+                  <div class="ps-topbar">Biogas Tracker</div>
+                  <div class="ps-bg-stat">🔥 45 m³ <small>Generated Today</small></div>
+                  <div class="ps-two-col">
+                    <div class="ps-mini-card" style="background:#fff3e0">🍳 20m³<small>Kitchen</small></div>
+                    <div class="ps-mini-card" style="background:#e8f5e9">💾 25m³<small>Stored</small></div>
+                  </div>
+                  <div style="padding:0 12px">
+                    <small style="color:#555">Storage Level</small>
+                    <div class="ps-prog-bar"><div class="ps-prog-fill" style="width:63%"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:10px"><span>63%</span><span style="color:#e65100">Medium</span></div>
+                  </div>
+                  <div class="ps-nav">🏠 📋 🔥 🌱 👤</div>
+                </div>
+              </div>
+              <p class="slide-caption">Biogas Tracker</p>
+            </div>
+            <div class="carousel__slide">
+              <div class="phone-frame">
+                <div class="phone-screen phone-screen--alerts">
+                  <div class="ps-topbar">Alerts 🔔</div>
+                  <div class="ps-alert ps-alert--red">🗑️ <div><strong>Bin Full Alert</strong><small>Hostel Block A</small></div><span>10:20 AM</span></div>
+                  <div class="ps-alert ps-alert--amber">🔧 <div><strong>Maintenance Due</strong><small>Biogas plant</small></div><span>09:15 AM</span></div>
+                  <div class="ps-alert ps-alert--green">📊 <div><strong>Daily Summary</strong><small>110 kg collected</small></div><span>08:00 AM</span></div>
+                  <div class="ps-nav">🏠 📋 🔥 🌱 👤</div>
+                </div>
+              </div>
+              <p class="slide-caption">Alerts Center</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn carousel-btn--next" id="nextBtn" aria-label="Next">›</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Join the <span class="gradient-text">Movement</span></h2>
+        <p class="section-sub">Partner with BioCycle to bring sustainable waste management to your campus.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="contact-info__item">
+            <div class="contact-info__icon">📍</div>
+            <div>
+              <strong>Campus Location</strong>
+              <p>Sustainability Hub, Green Block, University Campus</p>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">📧</div>
+            <div>
+              <strong>Email Us</strong>
+              <p>biocycle@campus.edu.in</p>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">📞</div>
+            <div>
+              <strong>Phone</strong>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="Instagram">▣</a>
+            <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="org">Organization / Campus</label>
+            <input type="text" id="org" placeholder="Your college or company" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Tell us about your campus waste situation..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message
+          </button>
+          <div class="form-success" id="formSuccess">✅ Message sent! We'll be in touch soon.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">🌿 BioCycle</div>
+          <p>Turning campus food waste into clean biogas and compost. A greener campus starts here.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#dashboard">Dashboard</a>
+        </div>
+        <div class="footer__col">
+          <h4>Resources</h4>
+          <a href="#">Documentation</a>
+          <a href="#">Research Papers</a>
+          <a href="#">Case Studies</a>
+          <a href="#">API Docs</a>
+        </div>
+        <div class="footer__col">
+          <h4>Sustainability</h4>
+          <a href="#">Carbon Tracker</a>
+          <a href="#">Partner Campus</a>
+          <a href="#">Impact Reports</a>
+          <a href="#">Blog</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Campus BioCycle. Built with 🌿 for a sustainable tomorrow.</span>
+        <span>Version 1.0.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
